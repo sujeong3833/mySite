@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>정보처리기사 1급 학습 관리 | 사하청년창업지원센터</title>
+  <style>
+    :root { color-scheme: light; color: #172e29; background: #f5f7f2; font: 1rem/1.6 system-ui, sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: inherit; }
+    header { background: #123c33; color: white; padding: 1.25rem 0 2rem; }
+    .wrap { width: min(64rem, calc(100% - 2rem)); margin-inline: auto; }
+    h1 { font-size: clamp(1.8rem, 5vw, 3rem); margin: 1rem 0 .25rem; }
+    h2 { margin: 0 0 .75rem; font-size: 1.35rem; }
+    p { margin: 0 0 .75rem; }
+    header p { margin: 0; color: #d9f797; }
+    main { padding-block: 1.25rem 3rem; display: grid; gap: 1rem; }
+    section { padding: clamp(1rem, 4vw, 1.75rem); background: white; border: 1px solid #ced9d0; border-radius: .6rem; }
+    .overview, .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .count { font-size: 2rem; font-weight: 750; }
+    .hint { color: #405751; }
+    label { display: grid; gap: .25rem; font-weight: 600; }
+    input, button { font: inherit; }
+    input { min-width: 0; width: 100%; padding: .55rem; border: 1px solid #809589; border-radius: .35rem; }
+    button { padding: .5rem .85rem; border: 1px solid #123c33; border-radius: .35rem; background: #123c33; color: white; cursor: pointer; }
+    button:hover { background: #245746; }
+    .secondary { background: white; color: #123c33; }
+    .secondary:hover { background: #edf4ee; }
+    :focus-visible { outline: 3px solid #278055; outline-offset: 3px; }
+    .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem; padding: .65rem 0; border-top: 1px solid #ced9d0; overflow-wrap: anywhere; }
+    li p { margin: 0; }
+    #status { margin: 0; }
+    #status:empty { display: none; }
+    @media (max-width: 42rem) { .overview, .fields { grid-template-columns: 1fr; } }
+  </style>
+  <script src="study.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a href="index.html">사하청년창업지원센터 홈</a>
+      <h1>정보처리기사 1급 학습 관리</h1>
+      <p>4주 안에 기출문제 3회분 풀기</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="overview">
+      <section aria-labelledby="progress-title">
+        <h2 id="progress-title">완료한 기출 회차</h2>
+        <p class="count" id="progress" aria-live="polite">0 / 3회</p>
+        <p id="goal-summary" class="hint"></p>
+      </section>
+      <section aria-labelledby="review-title">
+        <h2 id="review-title">오늘 복습할 문제</h2>
+        <p id="review-empty" class="hint">복습할 문제가 없습니다.</p>
+        <ul id="review-list"></ul>
+      </section>
+    </div>
+
+    <section aria-labelledby="goal-title">
+      <h2 id="goal-title">학습 목표</h2>
+      <form id="goal-form">
+        <label>학습 시작일
+          <input id="goal-start" type="date" required>
+        </label>
+        <div class="actions"><button type="submit">목표 저장</button></div>
+      </form>
+    </section>
+
+    <section aria-labelledby="record-title">
+      <h2 id="record-title">기출 학습 기록</h2>
+      <p class="hint">풀이를 마친 회차를 등록하세요. 틀린 문제가 없다면 문제 번호와 복습 예정일을 비워 두세요.</p>
+      <form id="record-form">
+        <div class="fields">
+          <label>학습 날짜 <input id="study-date" type="date" required></label>
+          <label>기출 회차 <input id="exam" type="text" placeholder="예: 2024년 2회" maxlength="100" required></label>
+          <label>틀린 문제 번호 <input id="questions" type="text" placeholder="예: 3, 12, 27"></label>
+          <label>복습 예정일 <input id="review-date" type="date"></label>
+        </div>
+        <div class="actions">
+          <button id="save-record" type="submit">기록 추가</button>
+          <button id="cancel-edit" class="secondary" type="button" hidden>수정 취소</button>
+        </div>
+      </form>
+      <p id="status" role="status"></p>
+    </section>
+
+    <section aria-labelledby="history-title">
+      <h2 id="history-title">저장된 학습 기록</h2>
+      <p id="history-empty" class="hint">저장된 기록이 없습니다.</p>
+      <ul id="history"></ul>
+    </section>
+  </main>
+</body>
+</html>
