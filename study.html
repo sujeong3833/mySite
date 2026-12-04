@@ -4,41 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>정보처리기사 1급 학습 관리 | 사하청년창업지원센터</title>
-  <style>
-    :root { color-scheme: light; color: #172e29; background: #f5f7f2; font: 1rem/1.6 system-ui, sans-serif; }
-    * { box-sizing: border-box; }
-    body { margin: 0; }
-    a { color: inherit; }
-    header { background: #123c33; color: white; padding: 1.25rem 0 2rem; }
-    .wrap { width: min(64rem, calc(100% - 2rem)); margin-inline: auto; }
-    h1 { font-size: clamp(1.8rem, 5vw, 3rem); margin: 1rem 0 .25rem; }
-    h2 { margin: 0 0 .75rem; font-size: 1.35rem; }
-    p { margin: 0 0 .75rem; }
-    header p { margin: 0; color: #d9f797; }
-    main { padding-block: 1.25rem 3rem; display: grid; gap: 1rem; }
-    section { padding: clamp(1rem, 4vw, 1.75rem); background: white; border: 1px solid #ced9d0; border-radius: .6rem; }
-    .overview, .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    .count { font-size: 2rem; font-weight: 750; }
-    .hint { color: #405751; }
-    label { display: grid; gap: .25rem; font-weight: 600; }
-    input, button { font: inherit; }
-    input { min-width: 0; width: 100%; padding: .55rem; border: 1px solid #809589; border-radius: .35rem; }
-    button { padding: .5rem .85rem; border: 1px solid #123c33; border-radius: .35rem; background: #123c33; color: white; cursor: pointer; }
-    button:hover { background: #245746; }
-    .secondary { background: white; color: #123c33; }
-    .secondary:hover { background: #edf4ee; }
-    :focus-visible { outline: 3px solid #278055; outline-offset: 3px; }
-    .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; }
-    ul { list-style: none; padding: 0; margin: 0; }
-    li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem; padding: .65rem 0; border-top: 1px solid #ced9d0; overflow-wrap: anywhere; }
-    li p { margin: 0; }
-    #status { margin: 0; }
-    #status:empty { display: none; }
-    @media (max-width: 42rem) { .overview, .fields { grid-template-columns: 1fr; } }
-  </style>
+  <link rel="stylesheet" href="site.css">
   <script src="study.js" defer></script>
 </head>
-<body>
+<body class="study">
   <header>
     <div class="wrap">
       <a href="index.html">사하청년창업지원센터 홈</a>

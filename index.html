@@ -5,88 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="사하청년창업지원센터의 교육 및 컨설팅 사업과 문의처를 안내합니다.">
   <title>사하청년창업지원센터</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #172e29;
-      --paper: #f5f7f2;
-      --dark: #123c33;
-      --lime: #d9f797;
-      --line: #ced9d0;
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font: 1rem/1.65 system-ui, "Malgun Gothic", sans-serif;
-      word-break: keep-all;
-    }
-    a { color: inherit; }
-    a:focus-visible { outline: 3px solid #4ba86f; outline-offset: 5px; }
-    .wrap { width: min(70rem, calc(100% - 2.5rem)); margin-inline: auto; }
-
-    .site-header .wrap {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: .5rem 1.5rem;
-      min-height: 5rem;
-      padding-block: .75rem;
-    }
-    .brand { font-weight: 800; text-decoration: none; }
-    nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
-    nav a { text-decoration: none; }
-    nav a:hover { text-decoration: underline; }
-
-    .hero {
-      padding-block: clamp(3rem, 9vw, 8rem);
-      background: var(--dark);
-      color: white;
-    }
-    h1, h2, h3, p, dl, dd { margin: 0; }
-    h1 {
-      max-width: 100%;
-      margin-bottom: 1.25rem;
-      font-size: clamp(2.25rem, 8vw, 6rem);
-      line-height: 1.1;
-      letter-spacing: -.08em;
-    }
-    h1 span { display: block; color: var(--lime); }
-    .hero p { max-width: 35rem; font-size: clamp(1rem, 2vw, 1.25rem); color: #e3eee9; }
-    .button {
-      display: inline-flex;
-      margin-top: 1.75rem;
-      padding: .75rem 1.25rem;
-      border-radius: .35rem;
-      background: var(--lime);
-      color: var(--ink);
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .button:hover { background: #ebffc5; }
-
-    .section { padding-block: clamp(2.5rem, 6vw, 5rem); }
-    h2 { margin-bottom: 1.25rem; font-size: clamp(1.5rem, 4vw, 2.25rem); letter-spacing: -.05em; }
-    .services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    .service { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: .5rem; background: white; }
-    .service h3 { margin-bottom: .35rem; font-size: 1.25rem; }
-
-    .contact { border-top: 1px solid var(--line); }
-    .details { display: flex; flex-wrap: wrap; gap: 1rem 3rem; }
-    .details div { min-width: 0; }
-    dt { color: #405751; }
-    dd { font-weight: 700; overflow-wrap: anywhere; }
-    footer { padding-block: 1.5rem; border-top: 1px solid var(--line); }
-
-    @media (max-width: 34rem) {
-      .services { grid-template-columns: 1fr; }
-    }
-  </style>
+  <link rel="stylesheet" href="site.css">
 </head>
-<body>
+<body class="home">
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="#top">사하청년창업지원센터</a>
@@ -102,7 +23,10 @@
       <div class="wrap">
         <h1 id="page-title">사하청년<span>창업지원센터</span></h1>
         <p>청년 창업을 위한 교육과 컨설팅을 제공합니다.</p>
-        <a class="button" href="mailto:swcpark@dau.ac.kr">이메일 문의</a>
+        <div class="actions">
+          <a class="button" href="study.html">자격증 학습</a>
+          <a class="button secondary" href="mailto:swcpark@dau.ac.kr">이메일 문의</a>
+        </div>
       </div>
     </section>
 
