@@ -3,75 +3,138 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="이름을 입력하면 환영 인사를 보여주는 페이지입니다.">
-  <title>어서오세요</title>
+  <meta name="description" content="사하청년창업지원센터의 교육 및 컨설팅 사업과 문의처를 안내합니다.">
+  <title>사하청년창업지원센터</title>
   <style>
+    :root {
+      color-scheme: light;
+      --ink: #172e29;
+      --paper: #f5f7f2;
+      --dark: #123c33;
+      --lime: #d9f797;
+      --line: #ced9d0;
+    }
+
     * { box-sizing: border-box; }
     body {
-      min-height: 100svh;
       margin: 0;
-      display: grid;
-      place-items: center;
-      padding: 1.25rem;
-      background: radial-gradient(ellipse at top, #e8f6ef, #f5f8f6 65%);
-      color: #142e24;
-      font: 1rem/1.6 system-ui, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.65 system-ui, "Malgun Gothic", sans-serif;
+      word-break: keep-all;
     }
-    main {
-      width: min(100%, 28rem);
-      padding: clamp(1.5rem, 6vw, 3rem);
-      border: 1px solid #dae8df;
-      border-top: 4px solid #277957;
-      border-radius: 1.5rem;
-      background: white;
-      box-shadow: 0 1rem 3rem #164f3012;
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #4ba86f; outline-offset: 5px; }
+    .wrap { width: min(70rem, calc(100% - 2.5rem)); margin-inline: auto; }
+
+    .site-header .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem 1.5rem;
+      min-height: 5rem;
+      padding-block: .75rem;
     }
-    h1 { margin: 0 0 1.5rem; font-size: clamp(2rem, 7vw, 2.75rem); letter-spacing: -.05em; }
-    form { display: grid; gap: .65rem; }
-    label { font-weight: 650; }
-    input, button { width: 100%; padding: .75rem 1rem; border-radius: .65rem; font: inherit; }
-    input { border: 1px solid #81978c; color: inherit; }
-    button { border: 0; background: #1c6547; color: white; font-weight: 650; cursor: pointer; }
-    button:hover { background: #164e38; }
-    :focus-visible { outline: 3px solid #28794c; outline-offset: 3px; }
-    #message {
-      margin: 1rem 0 0;
-      padding: .8rem 1rem;
-      border-radius: .65rem;
-      background: #eaf6ee;
-      font-weight: 650;
-      overflow-wrap: anywhere;
+    .brand { font-weight: 800; text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+    nav a { text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+
+    .hero {
+      padding-block: clamp(3rem, 9vw, 8rem);
+      background: var(--dark);
+      color: white;
     }
-    #message:empty { margin: 0; padding: 0; }
+    h1, h2, h3, p, dl, dd { margin: 0; }
+    h1 {
+      max-width: 100%;
+      margin-bottom: 1.25rem;
+      font-size: clamp(2.25rem, 8vw, 6rem);
+      line-height: 1.1;
+      letter-spacing: -.08em;
+    }
+    h1 span { display: block; color: var(--lime); }
+    .hero p { max-width: 35rem; font-size: clamp(1rem, 2vw, 1.25rem); color: #e3eee9; }
+    .button {
+      display: inline-flex;
+      margin-top: 1.75rem;
+      padding: .75rem 1.25rem;
+      border-radius: .35rem;
+      background: var(--lime);
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .button:hover { background: #ebffc5; }
+
+    .section { padding-block: clamp(2.5rem, 6vw, 5rem); }
+    h2 { margin-bottom: 1.25rem; font-size: clamp(1.5rem, 4vw, 2.25rem); letter-spacing: -.05em; }
+    .services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .service { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--line); border-radius: .5rem; background: white; }
+    .service h3 { margin-bottom: .35rem; font-size: 1.25rem; }
+
+    .contact { border-top: 1px solid var(--line); }
+    .details { display: flex; flex-wrap: wrap; gap: 1rem 3rem; }
+    .details div { min-width: 0; }
+    dt { color: #405751; }
+    dd { font-weight: 700; overflow-wrap: anywhere; }
+    footer { padding-block: 1.5rem; border-top: 1px solid var(--line); }
+
+    @media (max-width: 34rem) {
+      .services { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <h1>어서오세요</h1>
-    <form>
-      <label for="visitor-name">이름</label>
-      <input id="visitor-name" type="text" autocomplete="name" placeholder="이름을 입력해 주세요" required>
-      <button type="submit">인사 받기</button>
-    </form>
-    <p id="message" role="status"></p>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top">사하청년창업지원센터</a>
+      <nav aria-label="주 메뉴">
+        <a href="#services">주요 사업</a>
+        <a href="#contact">문의</a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="wrap">
+        <h1 id="page-title">사하청년<span>창업지원센터</span></h1>
+        <p>청년 창업을 위한 교육과 컨설팅을 제공합니다.</p>
+        <a class="button" href="mailto:swcpark@dau.ac.kr">이메일 문의</a>
+      </div>
+    </section>
+
+    <section class="wrap section" id="services">
+      <h2>주요 사업</h2>
+      <div class="services">
+        <article class="service">
+          <h3>교육</h3>
+          <p>청년 창업을 준비하는 분들을 위한 교육</p>
+        </article>
+        <article class="service">
+          <h3>컨설팅</h3>
+          <p>창업 준비 과정에 관한 상담</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap section contact" id="contact">
+      <h2>센터 문의</h2>
+      <dl class="details">
+        <div>
+          <dt>대표자</dt>
+          <dd>박경훈</dd>
+        </div>
+        <div>
+          <dt>이메일</dt>
+          <dd><a href="mailto:swcpark@dau.ac.kr">swcpark@dau.ac.kr</a></dd>
+        </div>
+      </dl>
+    </section>
   </main>
-  <script>
-    const form = document.querySelector('form');
-    const nameInput = document.querySelector('#visitor-name');
-    const message = document.querySelector('#message');
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const name = nameInput.value.trim();
-
-      if (!name) {
-        message.textContent = '이름을 입력해 주세요.';
-        nameInput.focus();
-        return;
-      }
-
-      message.textContent = `${name} 님 어서오세요`;
-    });
-  </script>
+  <footer>
+    <div class="wrap">사하청년창업지원센터</div>
+  </footer>
 </body>
 </html>
