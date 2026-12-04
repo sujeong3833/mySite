@@ -152,3 +152,20 @@ footer { padding-block: 2.5rem; border-top: 1px solid var(--line-soft); color: v
   .services, .overview, .fields { grid-template-columns: 1fr; }
   .site-header .wrap { padding-block: .375rem; }
 }
+
+.career-figure {
+  margin: 1.5rem 0 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--surface);
+}
+
+.career-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.career-figure figcaption { padding: .75rem 1rem; }
+.career-figure a { color: var(--blue); }
